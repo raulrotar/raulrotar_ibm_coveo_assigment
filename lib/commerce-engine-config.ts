@@ -13,6 +13,7 @@ import {
   defineSort,
   definePagination,
   defineProductView,
+  defineRecommendations,
   ContextState,
 } from "@coveo/headless-react/ssr-commerce";
 
@@ -22,14 +23,14 @@ export const defaultContext: {
   currency: ContextState["currency"];
 } = {
   language: "en",
-  country: "US",
-  currency: "USD",
+  country: "CA",
+  currency: "CAD",
 };
 
 export default {
   configuration: {
-    organizationId: "xxx",
-    accessToken: "xxx",
+    organizationId: "pwtkmya2ko22qw2vrk5szcpcgiq",
+    accessToken: "xx73f17abc-e8e7-4d89-941e-948257f80ea4",
     context: {
       ...defaultContext,
       view: {
@@ -37,7 +38,7 @@ export default {
       },
     },
     analytics: {
-      trackingId: "xxx",
+      trackingId: "barca_sports_fasttrack",
     },
   },
   controllers: {
@@ -55,5 +56,8 @@ export default {
     sort: defineSort(),
     pagination: definePagination(),
     productView: defineProductView(),
+    popularViewed: defineRecommendations({
+      options: { slotId: "0a56d56e-7a0c-47a8-a8e1-76197ff05f58" },
+    }),
   },
 } satisfies CommerceEngineDefinitionOptions;
